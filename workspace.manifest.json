@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "name": "vibe-mono",
+  "repos": {
+    "app": {
+      "path": "repos/app",
+      "role": "application",
+      "description": "业务应用仓：存放产品代码、页面与接口，与测试护栏物理隔离"
+    },
+    "e2e": {
+      "path": "repos/e2e",
+      "role": "guard",
+      "specsDir": "specs",
+      "defaultCommand": "npx playwright test --workers=1 --retries=0",
+      "description": "独立护栏仓：存放可复现的验收脚本与截图证据，开发态严禁篡改旧护栏"
+    }
+  },
+  "probe": {
+    "startScripts": [
+      "dev",
+      "start",
+      "preview"
+    ],
+    "buildScripts": [
+      "typecheck",
+      "build"
+    ],
+    "fingerprintIgnore": [
+      ".git",
+      "node_modules",
+      "dist",
+      "build",
+      ".next",
+      ".nuxt",
+      ".output",
+      ".svelte-kit",
+      ".vercel",
+      ".wrangler",
+      "coverage",
+      ".cache",
+      ".turbo",
+      ".DS_Store"
+    ]
+  },
+  "deploy": {
+    "channels": {
+      "vercel": {
+        "cli": "vercel",
+        "prodCommand": "vercel --prod",
+        "description": "Vercel 生产发布"
+      },
+      "cloudflare": {
+        "cli": "wrangler",
+        "prodCommand": "wrangler deploy",
+        "description": "Cloudflare Workers / Pages 发布"
+      },
+      "custom": {
+        "cli": "",
+        "prodCommand": "",
+        "description": "自定义发布命令（按需填写）"
+      }
+    }
+  },
+  "paths": {
+    "guardLock": ".workspace/guard.lock.json",
+    "checkpoints": ".workspace/checkpoints.json",
+    "state": ".workspace/state.json",
+    "behaviors": "docs/behaviors.yaml",
+    "currentSpec": "docs/current-spec.md",
+    "prototypesDir": "docs/prototypes",
+    "latestReportJson": "reports/latest.json",
+    "latestReportHtml": "reports/latest.html"
+  }
+}

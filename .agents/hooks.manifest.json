@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "description": "vibe-mono 双端确定性 Hooks 唯一真源清单（修改后运行 node scripts/sync-hooks.mjs 重新生成 .claude/settings.json 与 .codex/hooks.json）",
+  "hooks": [
+    {
+      "id": "session-doctor",
+      "event": "SessionStart",
+      "claudeMatcher": "startup|resume|clear|compact",
+      "codexMatcher": "startup|resume",
+      "script": "session-doctor.mjs",
+      "timeout": 10,
+      "statusMessage": "正在静默检查工作空间状态…",
+      "description": "注入项目画像、双仓与验收状态及极简原则摘要（自动跳过子代理）"
+    },
+    {
+      "id": "guard-lock",
+      "event": "PreToolUse",
+      "claudeMatcher": "Edit|Write|MultiEdit|NotebookEdit|Bash",
+      "codexMatcher": "Bash|apply_patch|Edit|Write|MultiEdit",
+      "script": "guard-lock.mjs",
+      "timeout": 10,
+      "statusMessage": "正在校验旧护栏锁定状态…",
+      "description": "开发态拦截对 .workspace/guard.lock.json 中已锁定旧用例的修改或删除"
+    },
+    {
+      "id": "deploy-gate",
+      "event": "PreToolUse",
+      "claudeMatcher": "Bash",
+      "codexMatcher": "Bash",
+      "script": "deploy-gate.mjs",
+      "timeout": 10,
+      "statusMessage": "正在校验发布源码指纹门禁…",
+      "description": "拦截未通过同指纹验收的生产发布与推送命令（放行 --dry-run）"
+    },
+    {
+      "id": "stop-check",
+      "event": "Stop",
+      "claudeMatcher": "",
+      "codexMatcher": "",
+      "script": "stop-check.mjs",
+      "timeout": 35,
+      "statusMessage": "正在执行业务仓快速编译检查…",
+      "description": "代码变化时执行 typecheck/build 快检，最多 2 轮自修或连续 2 轮无进展立即熔断"
+    }
+  ]
+}

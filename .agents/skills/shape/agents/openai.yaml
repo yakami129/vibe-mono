@@ -1,0 +1,7 @@
+interface:
+  display_name: "需求澄清与原型定稿"
+  short_description: "收敛需求、拦截模糊词并产出可点选原型"
+  default_prompt: "使用 $shape 澄清本轮需求并制作原型方案。"
+
+policy:
+  allow_implicit_invocation: false

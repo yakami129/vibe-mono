@@ -1,0 +1,19 @@
+{
+  "name": "vibe-mono",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "面向非研发用户的 AI 研发工作空间纯净模板（物理双仓隔离 + 确定性护栏 + 零第三方依赖）",
+  "engines": {
+    "node": ">=18.18.0"
+  },
+  "scripts": {
+    "doctor": "node scripts/workspace.mjs doctor",
+    "status": "node scripts/workspace.mjs status",
+    "sync-hooks": "node scripts/sync-hooks.mjs",
+    "check-hooks": "node scripts/sync-hooks.mjs --check",
+    "spec-check": "node scripts/spec-check.mjs",
+    "guard": "node scripts/guard-run.mjs",
+    "test": "node --test test/*.test.mjs"
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "matcher": "startup|resume",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/session-doctor.mjs",
+            "timeout": 10,
+            "statusMessage": "正在静默检查工作空间状态…"
+          }
+        ]
+      }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch|Edit|Write|MultiEdit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/guard-lock.mjs",
+            "timeout": 10,
+            "statusMessage": "正在校验旧护栏锁定状态…"
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/deploy-gate.mjs",
+            "timeout": 10,
+            "statusMessage": "正在校验发布源码指纹门禁…"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node .agents/hooks/stop-check.mjs",
+            "timeout": 35,
+            "statusMessage": "正在执行业务仓快速编译检查…"
+          }
+        ]
+      }
+    ]
+  }
+}

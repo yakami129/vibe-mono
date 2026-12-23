@@ -1,0 +1,7 @@
+interface:
+  display_name: "一键安全回滚"
+  short_description: "只恢复 repos/app 到指定快照，保护护栏仓不受影响"
+  default_prompt: "使用 $rollback 查看安全快照并恢复到选定版本。"
+
+policy:
+  allow_implicit_invocation: false

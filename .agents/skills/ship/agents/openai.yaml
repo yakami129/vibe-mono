@@ -1,0 +1,7 @@
+interface:
+  display_name: "安全发布上线"
+  short_description: "核对同指纹全绿、二次确认后执行发布与冒烟"
+  default_prompt: "使用 $ship 核对验收状态并准备安全发布。"
+
+policy:
+  allow_implicit_invocation: false

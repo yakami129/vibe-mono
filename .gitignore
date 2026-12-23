@@ -1,0 +1,16 @@
+# 业务应用仓与独立护栏仓（各自独立维护 Git 历史，不混入模板仓）
+repos/*
+!repos/.gitkeep
+
+# 每次验收生成的报告产物
+reports/*
+!reports/.gitkeep
+
+# 本地运行态（护栏锁、安全快照元数据、项目接入记录）
+.workspace/
+
+# 依赖与系统临时文件
+node_modules/
+.DS_Store
+Thumbs.db
+*.log

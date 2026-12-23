@@ -1,0 +1,7 @@
+interface:
+  display_name: "受控开发闭环"
+  short_description: "先拍快照再仅改 repos/app 实现定稿方案"
+  default_prompt: "使用 $build 按 current-spec.md 实现已选方案。"
+
+policy:
+  allow_implicit_invocation: false

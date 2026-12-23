@@ -1,0 +1,7 @@
+interface:
+  display_name: "接管体检与初始化"
+  short_description: "初始化双仓隔离环境、生成行为清单与护栏锁"
+  default_prompt: "使用 $setup 完成工作空间体检与初始化。"
+
+policy:
+  allow_implicit_invocation: false
