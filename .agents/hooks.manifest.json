@@ -39,8 +39,8 @@
       "codexMatcher": "",
       "script": "stop-check.mjs",
       "timeout": 35,
-      "statusMessage": "正在执行业务仓快速编译检查…",
-      "description": "代码变化时执行 typecheck/build 快检，最多 2 轮自修或连续 2 轮无进展立即熔断"
+      "statusMessage": "正在执行业务仓轻量静态检查…",
+      "description": "代码变化时只执行轻量静态检查（typecheck/check），不跑完整构建与 E2E，最多 2 轮自修或连续 2 轮无进展立即熔断"
     }
   ]
 }

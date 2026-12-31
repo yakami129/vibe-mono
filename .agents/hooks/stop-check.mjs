@@ -88,9 +88,10 @@ function main() {
     return;
   }
 
-  const candidateScripts = Array.isArray(manifest.probe.buildScripts)
-    ? manifest.probe.buildScripts
-    : ['typecheck', 'build'];
+  // 只跑轻量静态检查（typecheck/check），不回退到完整 build，更不跑 E2E。
+  const candidateScripts = Array.isArray(manifest.probe.quickCheckScripts)
+    ? manifest.probe.quickCheckScripts
+    : ['typecheck', 'check'];
   const scriptsToRun = candidateScripts.filter((name) => pkg?.scripts && typeof pkg.scripts[name] === 'string');
 
   if (scriptsToRun.length === 0) {
@@ -143,7 +144,7 @@ function main() {
         lastScript: scriptName,
       });
       emitSystemMessage(
-        `【快检已熔断放行】repos/app 的 \`npm run ${scriptName}\` 仍未通过（${reasonKind}，指纹 ${appFp.short}）。请先查看下方卡点再决定下一步：\n${detail}`
+        `【静态快检已熔断放行】repos/app 的 \`npm run ${scriptName}\` 仍未通过（${reasonKind}，指纹 ${appFp.short}）。请先查看下方卡点再决定下一步：\n${detail}`
       );
       return;
     }
@@ -157,7 +158,7 @@ function main() {
       lastScript: scriptName,
     });
     emitStopBlock(
-      `repos/app 的 \`npm run ${scriptName}\` 快速检查未通过（第 ${failRounds}/${MAX_AUTO_FIX_ROUNDS} 轮自动修复，指纹 ${appFp.short}）。请先修复以下问题再结束本轮：\n${detail}`
+      `repos/app 的 \`npm run ${scriptName}\` 轻量静态检查未通过（第 ${failRounds}/${MAX_AUTO_FIX_ROUNDS} 轮自动修复，指纹 ${appFp.short}）。请先修复以下问题再结束本轮：\n${detail}`
     );
     return;
   }

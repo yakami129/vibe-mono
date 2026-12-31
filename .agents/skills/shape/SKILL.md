@@ -15,7 +15,7 @@ disable-model-invocation: true
    - 不要一次抛出十几道工程问题，也不要问数据库选型或框架细节。
 
 2. **落笔行为清单并拦住虚词**
-   - 把达成共识的需求写成 `docs/behaviors.yaml` 条目（含 `id`、`module`、`title`、`precondition`、`action`、`expected_visible`、`must_not_break`）。
+   - 把达成共识的需求写成 `docs/behaviors.yaml` 条目（含 `id`、`module`、`title`、`precondition`、`action`、`expected_visible`、`must_not_break`）。这些条目同时是后续 `/build` 阶段 TDD 契约测试的验收依据。
    - 立刻运行 `node scripts/spec-check.mjs`；只要报错（缺字段、重号、出现模糊虚词），马上改写到肉眼可核对为止。
 
 3. **按改动类型二选一产出原型**

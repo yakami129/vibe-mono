@@ -125,7 +125,7 @@ test('stop-check 实现连续 2 轮无进展熔断与最多 2 轮自修熔断', 
   try {
     fs.writeFileSync(
       path.join(ws, 'repos', 'app', 'package.json'),
-      JSON.stringify({ name: 'app', scripts: { build: 'node check.js' } }, null, 2)
+      JSON.stringify({ name: 'app', scripts: { typecheck: 'node check.js' } }, null, 2)
     );
     fs.writeFileSync(path.join(ws, 'repos', 'app', 'check.js'), 'console.error("fail-1"); process.exit(1);\n');
 
@@ -153,6 +153,20 @@ test('stop-check 实现连续 2 轮无进展熔断与最多 2 轮自修熔断', 
     fs.writeFileSync(path.join(ws, 'repos', 'app', 'check.js'), 'process.exit(0);\n');
     const okRes = runHook('stop-check.mjs', { cwd: ws, session_id: 'sess-rounds' }, { cwd: ws });
     assert.equal(okRes.json, null);
+  } finally {
+    fs.rmSync(ws, { recursive: true, force: true });
+  }
+});
+
+test('stop-check 只跑轻量静态检查，没有 typecheck/check 时不回退执行 build', () => {
+  const ws = makeHookWorkspace();
+  try {
+    fs.writeFileSync(
+      path.join(ws, 'repos', 'app', 'package.json'),
+      JSON.stringify({ name: 'app', scripts: { build: 'node -e "process.exit(1)"' } }, null, 2)
+    );
+    const res = runHook('stop-check.mjs', { cwd: ws, session_id: 'sess-build-only' }, { cwd: ws });
+    assert.equal(res.json, null, '只有 build 脚本时应直接放行，不执行完整构建');
   } finally {
     fs.rmSync(ws, { recursive: true, force: true });
   }

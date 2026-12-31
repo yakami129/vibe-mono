@@ -44,7 +44,7 @@
             "type": "command",
             "command": "node .agents/hooks/stop-check.mjs",
             "timeout": 35,
-            "statusMessage": "正在执行业务仓快速编译检查…"
+            "statusMessage": "正在执行业务仓轻量静态检查…"
           }
         ]
       }
