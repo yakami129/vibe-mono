@@ -33,6 +33,15 @@
 
 内部通用原则（SessionStart 自动加载摘要）：`.agents/skills/_internal/keep-it-simple/SKILL.md`。
 
+## 校验分层（按阶段只跑该跑的）
+
+| 阶段 | 跑什么 | 不跑什么 |
+| :--- | :--- | :--- |
+| `/build` 开发中 | 业务仓内 TDD 单元/组件测试（如 `npm run test:unit`，秒级） | 不跑 E2E、不跑全量生产构建 |
+| 每轮收尾（Stop Hook） | 轻量静态检查（`typecheck` / `check`） | 不跑完整 `build`，不跑 E2E |
+| `/verify` 功能完成后 | 独立护栏仓 E2E + 截图证据 + 源码指纹 + 盲审 | 不得提前在开发阶段反复执行 |
+| `/ship` 发布前 | 同指纹绿灯核对 + 人工二次确认（`deploy-gate`） | — |
+
 ## 四条核心铁律
 
 1. **物理双仓隔离**：业务代码只写 `repos/app/`，验收脚本只写 `repos/e2e/`；回滚快照只作用在 `repos/app/`，绝不触碰 `repos/e2e/`。
@@ -46,6 +55,7 @@
 - `node scripts/workspace.mjs status` — 查看当前源码指纹、护栏锁与最近验收状态
 - `node scripts/workspace.mjs checkpoint save "标签"` — 给 `repos/app/` 拍安全快照
 - `node scripts/spec-check.mjs` — 检查 `docs/behaviors.yaml` 格式与模糊虚词
+- `cd repos/app && npm run test:unit` — 开发期 TDD 快速单测（按项目实际脚本为准）
 - `node scripts/guard-run.mjs` — 执行独立验收并生成 `reports/latest.html`
 - `node scripts/sync-hooks.mjs --check` — 校验双端 Hook 配置与清单一致
 - `node --test test/*.test.mjs` — 运行全部零依赖自动化测试

@@ -21,6 +21,14 @@
       "start",
       "preview"
     ],
+    "tddScripts": [
+      "test:unit",
+      "test:local"
+    ],
+    "quickCheckScripts": [
+      "typecheck",
+      "check"
+    ],
     "buildScripts": [
       "typecheck",
       "build"
