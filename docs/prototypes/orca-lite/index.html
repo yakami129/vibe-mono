@@ -100,6 +100,131 @@ kbd{font:var(--fw-med) 11px/1 var(--font-sans);color:var(--faint);white-space:no
 .i-duo .duo-hi{fill:currentColor;fill-opacity:.28;stroke:none}
 .i-duo .duo-solid{fill:currentColor;stroke:none}
 .i-duo .duo-cut{fill:var(--rail-cut);stroke:none}
+.i-duo *,.i *{vector-effect:non-scaling-stroke}
+.rail-quota .vendor{transition:transform 280ms var(--ease-out)}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+  :root{
+    --ic-spring:linear(0,.04,.16,.34,.55,.78,.99,1.16,1.28,1.34,1.35,1.31,1.24,1.15,1.06,.98,.93,.91,.92,.95,.98,1.01,1.03,1.03,1.02,1.01,.995,.99,.995,1);
+  }
+  .rail .ic:hover:not(:disabled)>svg,
+  .rail .ic>svg[data-anim]{
+    --ic-amp:1.09;
+    overflow:visible;
+    animation:icPop 600ms var(--ease-out);
+  }
+  :where(.ic,.add-btn,.tab-add,.codex-ic,.pill-plus,.pill-actions .ic):not(.rail .ic):not(:disabled):not([aria-busy="true"]):hover>svg:not(.spin-slow):not(.vendor),
+  :where(.ic,.add-btn,.tab-add,.codex-ic,.pill-plus,.pill-actions .ic):not(.rail .ic)>svg[data-anim]:not(.spin-slow):not(.vendor){
+    --ic-amp:1.06;
+    overflow:visible;
+    animation:icPop 440ms var(--ease-out);
+  }
+  .rail-quota:hover .vendor{transform:scale(1.13);transition-timing-function:var(--ic-spring)}
+  [data-m]{transform-box:fill-box;transform-origin:center}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="bot-head"]{animation:icBotHead 580ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="bot-eyes"]{animation:icBotEyes 580ms ease-in-out}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="clock-dial"]{animation:icClockDial 540ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="clock-hand"]{transform-box:view-box;transform-origin:16.5px 16.2px;animation:icClockHand 580ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="doc-front"]{animation:icDocLift 560ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="doc-line"]{stroke-dasharray:1 1;animation:icDocLine 520ms ease-in-out}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="doc-line"]:nth-of-type(2){animation-delay:70ms}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="plug-tile"]{animation:icPlugPop 580ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="phone-buzz"]{animation:icPhoneBuzz 540ms ease-in-out}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="phone-island"]{animation:icIslandPop 520ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="dot-hop"]{animation:icDotHop 520ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="dot-hop"]:nth-child(2){animation-delay:65ms}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="dot-hop"]:nth-child(3){animation-delay:130ms}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="sun-rays"]{transform-box:view-box;transform-origin:12px 12px;animation:icSunSpin 600ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="sun-core"]{animation:icClockDial 540ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="moon-rock"]{animation:icMoonRock 580ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="star-twinkle"]{animation:icStarTwinkle 580ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="gear-turn"]{transform-box:view-box;transform-origin:12px 12px;animation:icGearTurn 600ms var(--ease-out)}
+  :is(.rail .ic:hover:not(:disabled)>svg,svg[data-anim]) [data-m="gear-core"]{animation:icClockDial 540ms var(--ease-out)}
+}
+@keyframes icPop{
+  0%,100%{transform:scale(1)}
+  16%{transform:scale(.95)}
+  42%{transform:scale(var(--ic-amp,1.08))}
+  68%{transform:scale(.985)}
+  85%{transform:scale(1.015)}
+}
+@keyframes icBotHead{
+  0%,100%{transform:rotate(0) scale(1)}
+  24%{transform:rotate(-11deg) scale(1.04,.94)}
+  56%{transform:rotate(4deg) scale(.99,1.02)}
+  80%{transform:rotate(-1.5deg)}
+}
+@keyframes icBotEyes{
+  0%,100%{transform:translateX(0) scaleY(1)}
+  22%{transform:translateX(0) scaleY(.14)}
+  48%{transform:translateX(1.3px) scaleY(1.12)}
+  74%{transform:translateX(1.1px) scaleY(1)}
+}
+@keyframes icClockDial{
+  0%,100%{transform:scale(1)}
+  34%{transform:scale(1.12)}
+  68%{transform:scale(.97)}
+}
+@keyframes icClockHand{
+  0%,100%{transform:rotate(0)}
+  44%{transform:rotate(78deg)}
+  74%{transform:rotate(-6deg)}
+}
+@keyframes icDocLift{
+  0%,100%{transform:translate(0,0) rotate(0)}
+  36%{transform:translate(1.2px,-1.6px) rotate(3deg)}
+  70%{transform:translate(-.2px,.3px) rotate(-.5deg)}
+}
+@keyframes icDocLine{
+  0%{stroke-dashoffset:0}
+  28%{stroke-dashoffset:1;opacity:.25}
+  72%{stroke-dashoffset:0;opacity:1}
+  100%{stroke-dashoffset:0}
+}
+@keyframes icPlugPop{
+  0%,100%{transform:translate(0,0) rotate(0) scale(1)}
+  38%{transform:translate(1.5px,-1.7px) rotate(12deg) scale(1.07)}
+  72%{transform:translate(-.2px,.2px) rotate(-3deg) scale(.99)}
+}
+@keyframes icPhoneBuzz{
+  0%,100%{transform:rotate(0)}
+  18%{transform:rotate(-8deg)}
+  38%{transform:rotate(8deg)}
+  58%{transform:rotate(-5deg)}
+  78%{transform:rotate(3deg)}
+}
+@keyframes icIslandPop{
+  0%,100%{transform:scaleX(1)}
+  38%{transform:scaleX(1.38)}
+  72%{transform:scaleX(.95)}
+}
+@keyframes icDotHop{
+  0%,100%{transform:translateY(0)}
+  34%{transform:translateY(-4.2px)}
+  68%{transform:translateY(.6px)}
+}
+@keyframes icSunSpin{
+  0%{transform:rotate(0)}
+  18%{transform:rotate(-8deg)}
+  68%{transform:rotate(52deg)}
+  100%{transform:rotate(45deg)}
+}
+@keyframes icMoonRock{
+  0%,100%{transform:rotate(0)}
+  30%{transform:rotate(-14deg)}
+  66%{transform:rotate(6deg)}
+}
+@keyframes icStarTwinkle{
+  0%{transform:rotate(0) scale(1)}
+  20%{transform:rotate(-12deg) scale(.85)}
+  58%{transform:rotate(98deg) scale(1.42)}
+  100%{transform:rotate(90deg) scale(1)}
+}
+@keyframes icGearTurn{
+  0%{transform:rotate(0)}
+  18%{transform:rotate(-8deg)}
+  68%{transform:rotate(52deg)}
+  100%{transform:rotate(45deg)}
+}
 .ic{flex:none;height:28px;width:28px;border-radius:var(--r-sm);color:var(--icon-rest);position:relative;border:1px solid transparent}
 .ic:hover{color:var(--icon-hover);background:var(--hover);border-color:transparent;box-shadow:none}
 .row,.bar,.line,.actions,.head{display:flex;align-items:center;min-width:0}
@@ -1529,16 +1654,16 @@ const bsSvg={
   wrench:'<svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>',
   book:'<svg class="i" width="15" height="15" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>'
 }
-const railBotSvg='<svg class="i-duo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><rect class="duo-hi" x="1.8" y="10.2" width="2.4" height="3.8" rx="1.2"/><rect class="duo-hi" x="19.8" y="10.2" width="2.4" height="3.8" rx="1.2"/><rect class="duo-f" x="4.2" y="5.4" width="15.6" height="13.4" rx="5.5"/><rect x="4.2" y="5.4" width="15.6" height="13.4" rx="5.5"/><path d="M2.2 11.4v1.4M21.8 11.4v1.4"/><rect class="duo-solid" x="8.6" y="10.2" width="2.1" height="3.5" rx="1.05"/><rect class="duo-solid" x="13.3" y="10.2" width="2.1" height="3.5" rx="1.05"/></svg>'
+const railBotSvg='<svg class="i-duo" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><g data-m="bot-head"><rect class="duo-hi" x="1.8" y="10.2" width="2.4" height="3.8" rx="1.2"/><rect class="duo-hi" x="19.8" y="10.2" width="2.4" height="3.8" rx="1.2"/><rect class="duo-f" x="4.2" y="5.4" width="15.6" height="13.4" rx="5.5"/><rect x="4.2" y="5.4" width="15.6" height="13.4" rx="5.5"/><path d="M2.2 11.4v1.4M21.8 11.4v1.4"/><g data-m="bot-eyes"><rect class="duo-solid" x="8.6" y="10.2" width="2.1" height="3.5" rx="1.05"/><rect class="duo-solid" x="13.3" y="10.2" width="2.1" height="3.5" rx="1.05"/></g></g></svg>'
 const railNavSvg={
-  automations:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path class="duo-hi" d="M3 6.2a2.2 2.2 0 0 1 2.2-2.2h13.6A2.2 2.2 0 0 1 21 6.2V9H3z"/><path class="duo-f" d="M3 9h18v1a6.5 6.5 0 0 0-11 4.7c0 2 .9 3.8 2.3 5H5.2A2.2 2.2 0 0 1 3 17.5z"/><circle class="duo-hi" cx="16.5" cy="16.2" r="4.8"/><path d="M8 2.3v3.4M16 2.3v3.4M3 9h18"/><path d="M21 10.6V6.2A2.2 2.2 0 0 0 18.8 4H5.2A2.2 2.2 0 0 0 3 6.2v11.3a2.2 2.2 0 0 0 2.2 2.2h4.2"/><circle cx="16.5" cy="16.2" r="4.8"/><path d="M16.5 14v2.3l1.6 1"/></svg>`,
-  artifacts:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path class="duo-f" d="M8.5 3.5h5.8L19.5 8.7v9.8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path class="duo-hi" d="M14.2 3.5v3.7a1.5 1.5 0 0 0 1.5 1.5h3.8z"/><path d="M15.8 20.5H6.5a2 2 0 0 1-2-2V8.2"/><path d="M8.5 3.5h5.8L19.5 8.7v9.8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M14.2 3.5v3.7a1.5 1.5 0 0 0 1.5 1.5h3.8"/><path d="M10 12.6h6M10 16h3.8"/></svg>`,
-  plugins:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><rect class="duo-f" x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect class="duo-f" x="13.5" y="13.5" width="7" height="7" rx="1.8"/><rect class="duo-f" x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect class="duo-hi" x="14.2" y="2.8" width="7" height="7" rx="1.8" transform="rotate(8 17.7 6.3)"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="14.2" y="2.8" width="7" height="7" rx="1.8" transform="rotate(8 17.7 6.3)"/></svg>`,
-  mobile:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><rect class="duo-f" x="6" y="2.5" width="12" height="19" rx="3"/><rect class="duo-hi" x="9.6" y="5" width="4.8" height="1.5" rx=".75"/><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10 5.6h4M9.5 18.4h5"/></svg>`,
-  more:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle class="duo-solid" cx="5.8" cy="12" r="1.65"/><circle class="duo-solid" cx="12" cy="12" r="1.65"/><circle class="duo-solid" cx="18.2" cy="12" r="1.65"/></svg>`,
-  sun:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle class="duo-hi" cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="4.2"/><path d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></svg>`,
-  moon:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path class="duo-f" d="M19.6 14.8A7.6 7.6 0 0 1 9.2 4.4a7.8 7.8 0 1 0 10.4 10.4z"/><path d="M19.6 14.8A7.6 7.6 0 0 1 9.2 4.4a7.8 7.8 0 1 0 10.4 10.4z"/><path class="duo-solid" d="M17.8 4.2l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45z"/></svg>`,
-  settings:(n=18)=>{const g='M10.69 3.69Q10.83 2.77 11.65 2.77L12.35 2.77Q13.17 2.77 13.31 3.69L13.44 4.47Q13.59 5.39 14.28 5.67L14.87 5.92Q15.55 6.20 16.30 5.66L16.95 5.19Q17.70 4.65 18.28 5.23L18.77 5.72Q19.35 6.30 18.81 7.05L18.34 7.70Q17.80 8.45 18.08 9.13L18.33 9.72Q18.61 10.41 19.53 10.56L20.31 10.69Q21.23 10.83 21.23 11.65L21.23 12.35Q21.23 13.17 20.31 13.31L19.53 13.44Q18.61 13.59 18.33 14.28L18.08 14.87Q17.80 15.55 18.34 16.30L18.81 16.95Q19.35 17.70 18.77 18.28L18.28 18.77Q17.70 19.35 16.95 18.81L16.30 18.34Q15.55 17.80 14.87 18.08L14.28 18.33Q13.59 18.61 13.44 19.53L13.31 20.31Q13.17 21.23 12.35 21.23L11.65 21.23Q10.83 21.23 10.69 20.31L10.56 19.53Q10.41 18.61 9.72 18.33L9.13 18.08Q8.45 17.80 7.70 18.34L7.05 18.81Q6.30 19.35 5.72 18.77L5.23 18.28Q4.65 17.70 5.19 16.95L5.66 16.30Q6.20 15.55 5.92 14.87L5.67 14.28Q5.39 13.59 4.47 13.44L3.69 13.31Q2.77 13.17 2.77 12.35L2.77 11.65Q2.77 10.83 3.69 10.69L4.47 10.56Q5.39 10.41 5.67 9.72L5.92 9.13Q6.20 8.45 5.66 7.70L5.19 7.05Q4.65 6.30 5.23 5.72L5.72 5.23Q6.30 4.65 7.05 5.19L7.70 5.66Q8.45 6.20 9.13 5.92L9.72 5.67Q10.41 5.39 10.56 4.47Z';return `<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path class="duo-f" d="${g}"/><path d="${g}"/><circle class="duo-hi" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/></svg>`},
+  automations:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path class="duo-hi" d="M3 6.2a2.2 2.2 0 0 1 2.2-2.2h13.6A2.2 2.2 0 0 1 21 6.2V9H3z"/><path class="duo-f" d="M3 9h18v1a6.5 6.5 0 0 0-11 4.7c0 2 .9 3.8 2.3 5H5.2A2.2 2.2 0 0 1 3 17.5z"/><path d="M8 2.3v3.4M16 2.3v3.4M3 9h18"/><path d="M21 10.6V6.2A2.2 2.2 0 0 0 18.8 4H5.2A2.2 2.2 0 0 0 3 6.2v11.3a2.2 2.2 0 0 0 2.2 2.2h4.2"/><g data-m="clock-dial"><circle class="duo-hi" cx="16.5" cy="16.2" r="4.8"/><circle cx="16.5" cy="16.2" r="4.8"/></g><path data-m="clock-hand" d="M16.5 14v2.3l1.6 1"/></svg>`,
+  artifacts:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><path d="M15.8 20.5H6.5a2 2 0 0 1-2-2V8.2"/><g data-m="doc-front"><path class="duo-f" d="M8.5 3.5h5.8L19.5 8.7v9.8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path class="duo-hi" d="M14.2 3.5v3.7a1.5 1.5 0 0 0 1.5 1.5h3.8z"/><path d="M8.5 3.5h5.8L19.5 8.7v9.8a2 2 0 0 1-2 2h-9a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2z"/><path d="M14.2 3.5v3.7a1.5 1.5 0 0 0 1.5 1.5h3.8"/><path data-m="doc-line" pathLength="1" d="M10 12.6h6"/><path data-m="doc-line" pathLength="1" d="M10 16h3.8"/></g></svg>`,
+  plugins:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><rect class="duo-f" x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect class="duo-f" x="13.5" y="13.5" width="7" height="7" rx="1.8"/><rect class="duo-f" x="3.5" y="3.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.8"/><rect x="3.5" y="3.5" width="7" height="7" rx="1.8"/><g data-m="plug-tile"><rect class="duo-hi" x="14.2" y="2.8" width="7" height="7" rx="1.8" transform="rotate(8 17.7 6.3)"/><rect x="14.2" y="2.8" width="7" height="7" rx="1.8" transform="rotate(8 17.7 6.3)"/></g></svg>`,
+  mobile:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><g data-m="phone-buzz"><rect class="duo-f" x="6" y="2.5" width="12" height="19" rx="3"/><rect x="6" y="2.5" width="12" height="19" rx="3"/><g data-m="phone-island"><rect class="duo-hi" x="9.6" y="5" width="4.8" height="1.5" rx=".75"/><path d="M10 5.6h4"/></g><path d="M9.5 18.4h5"/></g></svg>`,
+  more:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><circle data-m="dot-hop" class="duo-solid" cx="5.8" cy="12" r="1.65"/><circle data-m="dot-hop" class="duo-solid" cx="12" cy="12" r="1.65"/><circle data-m="dot-hop" class="duo-solid" cx="18.2" cy="12" r="1.65"/></svg>`,
+  sun:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><g data-m="sun-core"><circle class="duo-hi" cx="12" cy="12" r="4.2"/><circle cx="12" cy="12" r="4.2"/></g><path data-m="sun-rays" d="M12 2.8v2.1M12 19.1v2.1M2.8 12h2.1M19.1 12h2.1M5.5 5.5l1.5 1.5M17 17l1.5 1.5M18.5 5.5L17 7M7 17l-1.5 1.5"/></svg>`,
+  moon:(n=18)=>`<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><g data-m="moon-rock"><path class="duo-f" d="M19.6 14.8A7.6 7.6 0 0 1 9.2 4.4a7.8 7.8 0 1 0 10.4 10.4z"/><path d="M19.6 14.8A7.6 7.6 0 0 1 9.2 4.4a7.8 7.8 0 1 0 10.4 10.4z"/></g><path data-m="star-twinkle" class="duo-solid" d="M17.8 4.2l.45 1.25 1.25.45-1.25.45-.45 1.25-.45-1.25-1.25-.45 1.25-.45z"/></svg>`,
+  settings:(n=18)=>{const g='M10.69 3.69Q10.83 2.77 11.65 2.77L12.35 2.77Q13.17 2.77 13.31 3.69L13.44 4.47Q13.59 5.39 14.28 5.67L14.87 5.92Q15.55 6.20 16.30 5.66L16.95 5.19Q17.70 4.65 18.28 5.23L18.77 5.72Q19.35 6.30 18.81 7.05L18.34 7.70Q17.80 8.45 18.08 9.13L18.33 9.72Q18.61 10.41 19.53 10.56L20.31 10.69Q21.23 10.83 21.23 11.65L21.23 12.35Q21.23 13.17 20.31 13.31L19.53 13.44Q18.61 13.59 18.33 14.28L18.08 14.87Q17.80 15.55 18.34 16.30L18.81 16.95Q19.35 17.70 18.77 18.28L18.28 18.77Q17.70 19.35 16.95 18.81L16.30 18.34Q15.55 17.80 14.87 18.08L14.28 18.33Q13.59 18.61 13.44 19.53L13.31 20.31Q13.17 21.23 12.35 21.23L11.65 21.23Q10.83 21.23 10.69 20.31L10.56 19.53Q10.41 18.61 9.72 18.33L9.13 18.08Q8.45 17.80 7.70 18.34L7.05 18.81Q6.30 19.35 5.72 18.77L5.23 18.28Q4.65 17.70 5.19 16.95L5.66 16.30Q6.20 15.55 5.92 14.87L5.67 14.28Q5.39 13.59 4.47 13.44L3.69 13.31Q2.77 13.17 2.77 12.35L2.77 11.65Q2.77 10.83 3.69 10.69L4.47 10.56Q5.39 10.41 5.67 9.72L5.92 9.13Q6.20 8.45 5.66 7.70L5.19 7.05Q4.65 6.30 5.23 5.72L5.72 5.23Q6.30 4.65 7.05 5.19L7.70 5.66Q8.45 6.20 9.13 5.92L9.72 5.67Q10.41 5.39 10.56 4.47Z';return `<svg class="i-duo" width="${n}" height="${n}" viewBox="0 0 24 24" aria-hidden="true"><g data-m="gear-turn"><path class="duo-f" d="${g}"/><path d="${g}"/></g><g data-m="gear-core"><circle class="duo-hi" cx="12" cy="12" r="3"/><circle cx="12" cy="12" r="3"/></g></svg>`},
   autoHide:'<svg class="i-duo" width="14" height="14" viewBox="0 0 24 24" aria-hidden="true"><rect class="duo-f" x="3" y="3" width="6" height="18" rx="2"/><rect x="3" y="3" width="18" height="18" rx="2.5"/><path d="M9 6.5v2M9 11v2M9 15.5v2"/></svg>'
 }
 const railDestinations=[
@@ -4647,6 +4772,15 @@ window.addEventListener('resize',()=>{
     render()
   })
 })
+
+document.addEventListener('animationstart',e=>{
+  if(e.animationName==='icPop'&&e.target instanceof SVGSVGElement)e.target.setAttribute('data-anim','')
+},true)
+const clearIcAnim=e=>{
+  if(e.animationName==='icPop'&&e.target instanceof SVGSVGElement)e.target.removeAttribute('data-anim')
+}
+document.addEventListener('animationend',clearIcAnim,true)
+document.addEventListener('animationcancel',clearIcAnim,true)
 
 render()
 if(url.searchParams.get('topic')==='new'){newBotTab()}

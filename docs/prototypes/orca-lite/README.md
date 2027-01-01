@@ -104,6 +104,8 @@ open "file:///Users/openclawd/Documents/code/vibe-mono/docs/prototypes/orca-lite
   - 全局线框 `.i` 统一 `stroke-width: 1.65`、`geometricPrecision`。
   - 左导轨定制 `18 × 18` **双色调 Duotone** 图标家族 `.i-duo`（`.duo-f` 13% 面底、`.duo-hi` 28% 高光片层），涵盖圆润机器人头像 `Bot`、`自动化`（日历+时钟）、`产物`（折角堆叠文档）、`插件`（4 格旋转方块）、`Orca Mobile`（灵动岛手机）、`...`（实心三圆点）、`太阳`/`月亮+星芒` 与对称 8 齿 `设置` 齿轮。
   - 左轨激活态 `.rail .ic.on` 采用微渐变阳极玻璃底槽与顶部 `1px` 内高光；输入框 5 个圆钮保留克制的顶部微光边。
+  - **纯原创 CSS 弹簧与防移出截断微动效（v27）**：遵循标准 Web 技术独立编写（不复制任何非商用开源源码），通过 `vector-effect: non-scaling-stroke`、`transform-box: fill-box`、语义化子部件标签 `data-m` 及 10 行事件委托（`animationstart` 挂 `data-anim`，`animationend/cancel` 移除）实现**鼠标快速划过也能丝滑播完**的悬浮微动效，并严格受 `@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)` 保护：
+    - `Bot`（歪头 + 眨眼瞥视）、`自动化`（表盘微弹 + 指针拨动）、`产物`（前景文档抬起 + 双行描边扫过）、`插件`（右上方块旋弹）、`Orca Mobile`（轻震 + 灵动岛展开）、`...`（三圆点错峰波浪跳）、`太阳`（射线旋转 45° + 光核微弹）、`月亮`（摇篮轻摆 + 星芒旋转闪亮）、`设置`（8 齿对称齿轮精准转 1 齿 + 内环微弹）；工具栏图标统一轻量 `icPop`（`1.06×`），配额圆环悬浮弹簧放大品牌图标。
 
 ---
 
@@ -208,7 +210,7 @@ open "file:///Users/openclawd/Documents/code/vibe-mono/docs/prototypes/orca-lite
 
 ---
 
-## 近期迭代记录（v21–v26）
+## 近期迭代记录（v21–v27）
 
 - **v21**：3 位独立 subagent 全面审查并修复 23 处细节（补齐 `--bg-active`、统一扁平控件与字号行高、去重 `image.png` 芯片、13 头像单排、`建议` `3 × 2` 网格、浅色 `.log-card` 适配）。
 - **v22**：升级全局 `.i` 描边至 `1.65px`，为左导轨重绘 `18 × 18` 双色调 Duotone 图标家族与阳极玻璃激活底槽，并清空 `create-bot` 字重 Lint。
@@ -216,3 +218,4 @@ open "file:///Users/openclawd/Documents/code/vibe-mono/docs/prototypes/orca-lite
 - **v24**：浅色模式由浅冰蓝全面重构为纯中性银白 / 雪花石阶梯（`#e8e8eb / #f5f5f6 / #ffffff / #fcfcfc / #f0f0f2`），并固定 `按 Bot 查看` 菜单右侧勾选列以对齐角色文案。
 - **v25**：在 `新建助手` 的 `项目（可多选）` 与 `助手设置` 的 `关联项目（可多选）` 中新增内联 **`+ 添加项目` / `+ 新建项目`** 流程（自动选中/关联且保留表单草稿）；从 `Summary` 中移除 **`后台进程`** 分组。
 - **v26**：中栏 `.tab-strip` 与右栏 `.rtab-bar` 激活标签升级为贴底文件夹式内凹圆角 Tab（`35px` 高、`10px 10px 0 0` 顶部圆角、底部两侧 `10px` 径向渐变反圆角、去除顶栏底线并与画布同色无缝融合）。
+- **v27**：原创纯 CSS 弹簧微动效与 `data-anim` 保尾防截断机制（覆盖左导轨 9 组图标子部件编排、工具栏轻弹及配额圆环缩放，带 `non-scaling-stroke` 与 `prefers-reduced-motion` 护栏）。
