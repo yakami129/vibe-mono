@@ -295,32 +295,43 @@ body[data-wall="local"] .stage.home-stage:before{background-image:var(--custom)}
 .hero h1{font-size:clamp(24px,3.6cqw,30px);letter-spacing:-.5px;line-height:1.3;color:var(--ink);font-weight:var(--fw-semi)}
 .hero .sub{margin:10px 0 26px;font-size:var(--fs-md);color:var(--sub);line-height:22px}
 
-/* Center & Right Tab Strips */
-.tab-strip,.rtab-bar{gap:6px;padding:0 10px 0 8px;height:var(--lh);background:var(--bg-chrome);border-bottom:1px solid var(--line);z-index:5}
-.tab-list{display:flex;align-items:center;gap:3px;overflow-x:auto;overflow-y:hidden;min-width:0;height:100%;scrollbar-width:none;padding-top:0}
+/* Center & Right Tab Strips — Attached Folder Tabs with Concave Fillets */
+.tab-strip,.rtab-bar{gap:6px;padding:0 10px 0 4px;height:var(--lh);background:var(--bg-chrome);border-bottom:none;z-index:5}
+.tab-list{display:flex;align-items:flex-end;gap:4px;overflow-x:auto;overflow-y:hidden;min-width:0;height:100%;padding:0 10px;scrollbar-width:none}
 .tab-list::-webkit-scrollbar{display:none}
 .ctab,.rtab{
-  display:flex;align-items:center;gap:6px;height:28px;max-width:196px;min-width:68px;flex:0 1 auto;overflow:hidden;
+  position:relative;display:flex;align-items:center;gap:6px;
+  height:30px;margin-bottom:5px;max-width:196px;min-width:68px;flex:0 1 auto;
   padding:0 10px;border-radius:8px;
   font-size:var(--fs-ui);font-weight:var(--fw-reg);color:var(--sub);
-  background:transparent;border:1px solid transparent;margin-bottom:0;align-self:center;
+  background:transparent;border:none;box-shadow:none;
 }
 .ctab:hover,.rtab:hover{background:var(--hover);color:var(--ink)}
 .ctab.on,.rtab.on{
-  height:28px;align-self:center;margin-bottom:0;padding:0 10px;border-radius:8px;
-  background:var(--active);color:var(--ink);border:1px solid var(--line);
-  box-shadow:none;font-weight:var(--fw-med);
+  height:35px;margin-bottom:0;padding:0 12px 1px;border-radius:10px 10px 0 0;
+  background:var(--bg-canvas);color:var(--ink);border:none;box-shadow:none;
+  font-weight:var(--fw-med);z-index:2;
 }
-body[data-chat=light] .ctab.on,body[data-chat=light] .rtab.on{
-  background:#f5f5f6;border:1px solid rgba(0,0,0,.08);
-  box-shadow:0 1px 2px rgba(0,0,0,.04);
+.ctab.on:hover,.rtab.on:hover{background:var(--bg-canvas);color:var(--ink)}
+.ctab.on::before,.ctab.on::after,.rtab.on::before,.rtab.on::after{
+  content:"";position:absolute;bottom:0;width:10px;height:10px;pointer-events:none;
 }
-.rtab{flex:none;min-width:132px;max-width:204px;gap:7px}
+.ctab.on::before,.rtab.on::before{
+  left:-10px;
+  background:radial-gradient(circle at 0 0,transparent 9.8px,var(--bg-canvas) 10.2px);
+}
+.ctab.on::after,.rtab.on::after{
+  right:-10px;
+  background:radial-gradient(circle at 100% 0,transparent 9.8px,var(--bg-canvas) 10.2px);
+}
+.rtab{flex:none;min-width:128px;max-width:204px;gap:7px}
 .ctab .trim,.rtab .trim{flex:1;min-width:0;text-align:left}
 #right.pane-open.wide{width:clamp(540px,56vw,760px)}
 .tab-x{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;border-radius:4px;color:var(--faint);flex:none}
 .tab-x:hover{background:var(--hover);color:var(--ink)}
-.tab-add{width:28px;height:28px;border-radius:var(--r-sm);flex:none;color:var(--icon-rest);border:1px solid transparent}
+.tab-add{width:28px;height:28px;margin-bottom:5px;border-radius:var(--r-sm);flex:none;color:var(--icon-rest);border:1px solid transparent}
+.ctab.on+.ctab,.rtab.on+.rtab,.ctab.on+.tab-add,.rtab.on+.tab-add{margin-left:6px}
+.ctab:has(+.ctab.on),.rtab:has(+.rtab.on){margin-right:6px}
 .tab-add:hover{background:var(--hover);border-color:transparent;box-shadow:none;color:var(--icon-hover)}
 
 .top-model{

@@ -129,6 +129,7 @@ open "file:///Users/openclawd/Documents/code/vibe-mono/docs/prototypes/orca-lite
 ### M3 · 中间主舞台（`CenterStage`）
 
 1. **单 Bot 多话题 Tab 条（`centerTabStrip`）**：
+   - 激活 Tab 采用 **贴底文件夹式内凹圆角设计（v26）**：高度 `35px`、`border-radius: 10px 10px 0 0`、与画布同色 `var(--bg-canvas)` 无缝衔接、去除顶栏底线，左右脚部使用 `10px × 10px` 径向渐变反圆角并留出 `6px` 呼吸间距（右侧展开栏 `.rtab-bar` 同步复用）。
    - 每个 Bot 独立维护多个话题 Tab（主对话不可关闭，子话题可关闭/新建/下拉切换）；窄三栏下支持 `min-width: 68px` 弹性省略截断，避免挤压 `×`。
    - 右侧操作区包含 `流式演示`、模型与思考强度选择器（`#menu[data-type=models]`，含左侧 Provider 栏与作用域 `仅此话题 / 设为默认`）、Codex 右栏开关。
 2. **三段式输出与 Mock 流式引擎（`StreamPlayer`）**：
@@ -207,10 +208,11 @@ open "file:///Users/openclawd/Documents/code/vibe-mono/docs/prototypes/orca-lite
 
 ---
 
-## 近期迭代记录（v21–v25）
+## 近期迭代记录（v21–v26）
 
 - **v21**：3 位独立 subagent 全面审查并修复 23 处细节（补齐 `--bg-active`、统一扁平控件与字号行高、去重 `image.png` 芯片、13 头像单排、`建议` `3 × 2` 网格、浅色 `.log-card` 适配）。
 - **v22**：升级全局 `.i` 描边至 `1.65px`，为左导轨重绘 `18 × 18` 双色调 Duotone 图标家族与阳极玻璃激活底槽，并清空 `create-bot` 字重 Lint。
 - **v23**：移除 `Summary` 标题下方的独立 `小橘 ×` 胶囊，改为顶栏内联面包屑 **`Summary / [头像] 小橘 ▾`**（停靠栏与浮动浮层同步，下拉附带迷你头像与 `全部 Bot` 选项）。
 - **v24**：浅色模式由浅冰蓝全面重构为纯中性银白 / 雪花石阶梯（`#e8e8eb / #f5f5f6 / #ffffff / #fcfcfc / #f0f0f2`），并固定 `按 Bot 查看` 菜单右侧勾选列以对齐角色文案。
 - **v25**：在 `新建助手` 的 `项目（可多选）` 与 `助手设置` 的 `关联项目（可多选）` 中新增内联 **`+ 添加项目` / `+ 新建项目`** 流程（自动选中/关联且保留表单草稿）；从 `Summary` 中移除 **`后台进程`** 分组。
+- **v26**：中栏 `.tab-strip` 与右栏 `.rtab-bar` 激活标签升级为贴底文件夹式内凹圆角 Tab（`35px` 高、`10px 10px 0 0` 顶部圆角、底部两侧 `10px` 径向渐变反圆角、去除顶栏底线并与画布同色无缝融合）。
